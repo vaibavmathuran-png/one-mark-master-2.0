@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142b50">
+<title>ONE MARK MASTER | 12th Biology</title>
+<style>
+:root{--navy:#142b50;--blue:#2864a3;--bg:#f2f6fc;--card:#fff;--ink:#172338;--muted:#64748b;--green:#167746;--red:#a12a2a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans Tamil",sans-serif}
+header{background:linear-gradient(135deg,#142b50,#2864a3);color:#fff;padding:25px 16px}
+.wrap{max-width:900px;margin:auto;padding:0 14px}.brand{display:flex;align-items:center;gap:12px}.logo{width:50px;height:50px;border-radius:15px;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:26px}
+h1{font-size:clamp(22px,5vw,32px);margin:0}header p{margin:6px 0 0;color:#dce9fb}main{padding:17px 0 35px}.card{background:var(--card);border-radius:17px;padding:17px;margin:13px 0;box-shadow:0 5px 18px #142b5010}
+h2{font-size:19px;margin:0 0 11px}.muted{color:var(--muted);font-size:14px;line-height:1.6}.tag{display:inline-block;background:#e8f0fb;color:#1d4e83;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700}
+label{display:block;font-weight:650;margin:11px 0 6px}select,button{font:inherit;width:100%;border-radius:11px;padding:12px;border:1px solid #cbd5e1;background:#fff;color:var(--ink)}
+button{background:var(--navy);color:white;border:0;font-weight:700;cursor:pointer;margin-top:11px}button.secondary{background:#e7eef8;color:var(--navy)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.stat{background:#f1f5fb;border-radius:12px;padding:11px;text-align:center}.stat strong{display:block;font-size:20px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
+.progress{height:8px;background:#e5eaf2;border-radius:20px;overflow:hidden;margin:12px 0}.bar{height:100%;width:0;background:#2e77bd;transition:width .2s}.question{font-weight:700;font-size:17px;line-height:1.6;margin:12px 0}
+.option{display:flex;align-items:flex-start;gap:9px;border:1px solid #dbe3ee;border-radius:11px;padding:11px;margin:8px 0;cursor:pointer}.option input{margin-top:5px;accent-color:var(--blue)}
+.feedback{padding:12px;border-radius:11px;margin-top:12px;line-height:1.6}.correct{background:#e8f7ee;color:#14532d}.wrong{background:#fff1f1;color:#991b1b}.hidden{display:none!important}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
+@media(min-width:650px){.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><div class="logo">🧬</div><div><h1>ONE MARK MASTER</h1><p>12ஆம் வகுப்பு • Biology • தமிழ்நாடு மாநிலப் பாடத்திட்டம்</p></div></div></div></header>
+<main class="wrap">
+<section class="card"><span class="tag">12th BIOLOGY • PRACTICE</span><h2 style="margin-top:10px">உயிரியல் ஒரு மதிப்பெண் பயிற்சி 👋</h2>
+<p class="muted">பாடப்பகுதியைத் தேர்ந்தெடுத்து வினாக்களுக்குப் பதிலளி. தேர்வு முடிவில் மதிப்பெண்ணும் சரியான விடைகளும் காணலாம்.</p>
+<label for="unit">பாடப்பகுதி</label><select id="unit"><option value="all">அனைத்து வினாக்களும்</option><option value="reproduction">இனப்பெருக்கம்</option><option value="genetics">மரபியல் மற்றும் பரிணாமம்</option><option value="biology">உயிரியல் பயன்பாடுகள்</option><option value="ecology">சுற்றுச்சூழல் உயிரியல்</option></select>
+<label for="count">வினாக்களின் எண்ணிக்கை</label><select id="count"><option value="5">5 வினாக்கள்</option><option value="10">10 வினாக்கள்</option><option value="all">அனைத்து வினாக்களும்</option></select>
+<button onclick="startQuiz()">தேர்வைத் தொடங்கு</button><div class="stats"><div class="stat"><strong id="attempts">0</strong><span>முயற்சிகள்</span></div><div class="stat"><strong id="best">0%</strong><span>சிறந்த மதிப்பெண்</span></div><div class="stat"><strong id="last">—</strong><span>கடைசி மதிப்பெண்</span></div></div></section>
+<section class="card"><h2>பயிற்சிப் பிரிவுகள்</h2><p>🧬 இனப்பெருக்கம் • 🧫 மரபியல் • 🌱 தாவர உயிரியல் • 🧍 மனித உடலியல் • 🌍 சுற்றுச்சூழல் • 🧪 உயிரித் தொழில்நுட்பம்</p><p class="muted">குறிப்பு: இவை ஆரம்ப மாதிரி வினாக்கள். முழுமையான பாடப்புத்தக அலகு வாரியான வினா வங்கி பின்னர் சேர்க்கலாம்.</p></section>
+<section class="card hidden" id="quizCard"><div class="row"><h2>Biology One Mark Test</h2><span class="tag" id="timer">நேரம்: 00:00</span></div><div class="muted" id="meta"></div><div class="progress"><div class="bar" id="bar"></div></div><div id="quizArea"></div><div id="feedback" class="hidden"></div><button id="checkBtn" onclick="checkAnswer()">விடையைச் சரிபார்</button><button id="nextBtn" class="secondary hidden" onclick="nextQuestion()">அடுத்த வினா</button></section>
+<section class="card hidden" id="resultCard"><h2>தேர்வு முடிவு 🎉</h2><div class="stats"><div class="stat"><strong id="score">0/0</strong><span>மதிப்பெண்</span></div><div class="stat"><strong id="percent">0%</strong><span>சதவீதம்</span></div><div class="stat"><strong id="duration">00:00</strong><span>எடுத்த நேரம்</span></div></div><div id="review"></div><button onclick="startQuiz()">மீண்டும் தேர்வு எழுது</button></section>
+</main><footer>ONE MARK MASTER • 12th Biology • கற்றல் • பயிற்சி • முன்னேற்றம்</footer>
+<script>
+const bank=[
+{group:"reproduction",q:"மனிதனில் விந்தணுக்கள் உருவாகும் இடம் எது?",o:["சிறுநீரகம்","விரை","கல்லீரல்","கணையம்"],a:1,e:"விரைகளில் விந்தணுக்கள் உருவாகின்றன."},
+{group:"reproduction",q:"மனிதனில் கருவுறுதல் பொதுவாக எங்கு நிகழ்கிறது?",o:["கருப்பை","கருப்பைக் குழாய்","கருப்பை வாய்","யோனி"],a:1,e:"கருப்பைக் குழாயில் கருவுறுதல் நடைபெறுகிறது."},
+{group:"reproduction",q:"மகரந்தத் துகள்கள் உருவாகும் இடம் எது?",o:["சூலகம்","மகரந்தப்பை","சூல்","இதழ்"],a:1,e:"மகரந்தப்பையில் மகரந்தத் துகள்கள் உருவாகின்றன."},
+{group:"reproduction",q:"மனித கர்ப்பகாலம் சுமார் எத்தனை நாட்கள்?",o:["180","220","280","365"],a:2,e:"மனித கர்ப்பகாலம் சராசரியாக 280 நாட்கள்."},
+{group:"genetics",q:"DNA-வின் இரட்டைச் சுருள் அமைப்பை முன்மொழிந்தவர்கள் யார்?",o:["வாட்சன் மற்றும் கிரிக்","டார்வின் மற்றும் வாலஸ்","மெண்டல் மற்றும் மோர்கன்","பாஸ்டர் மற்றும் கோச்"],a:0,e:"வாட்சன் மற்றும் கிரிக் DNA இரட்டைச் சுருள் மாதிரியை முன்மொழிந்தனர்."},
+{group:"genetics",q:"மரபியலின் தந்தை என அழைக்கப்படுபவர் யார்?",o:["டார்வின்","கிரிகர் மெண்டல்","லாமார்க்","வாட்சன்"],a:1,e:"கிரிகர் மெண்டல் மரபியலின் தந்தை என அழைக்கப்படுகிறார்."},
+{group:"genetics",q:"மனிதனின் உடல் செல்களில் உள்ள குரோமோசோம்களின் எண்ணிக்கை?",o:["23","44","46","48"],a:2,e:"மனித உடல் செல்களில் 46 குரோமோசோம்கள் உள்ளன."},
+{group:"genetics",q:"பரிணாமக் கோட்பாட்டுடன் தொடர்புடையவர் யார்?",o:["சார்லஸ் டார்வின்","மெண்டல்","லின்னேயஸ்","ஹார்வி"],a:0,e:"இயற்கைத் தேர்வு வழி பரிணாமத்தை டார்வின் விளக்கினார்."},
+{group:"biology",q:"PCR என்பதன் முக்கிய பயன்பாடு என்ன?",o:["DNA பெருக்கம்","புரதச் செரிமானம்","உயிரணு சுவாசம்","ஒளிச்சேர்க்கை"],a:0,e:"PCR தொழில்நுட்பம் DNA பகுதிகளை பெருக்கப் பயன்படுகிறது."},
+{group:"biology",q:"இன்சுலின் எந்த வகை மூலக்கூறு?",o:["கொழுப்பு","புரதம்","கார்போஹைட்ரேட்","நியூக்ளிக் அமிலம்"],a:1,e:"இன்சுலின் ஒரு பெப்டைடு/புரத ஹார்மோன்."},
+{group:"biology",q:"தாவரங்களில் திசு வளர்ப்புக்கு பயன்படும் அடிப்படைத் திறன் எது?",o:["தொகுதித்திறன் (Totipotency)","ஒளிச்சேர்க்கை","வியர்வை","செரிமானம்"],a:0,e:"ஒரு தாவரச் செலிலிருந்து முழுத் தாவரத்தை உருவாக்கும் திறன் தொகுதித்திறன்."},
+{group:"ecology",q:"உணவுச் சங்கிலியின் முதன்மை உற்பத்தியாளர்கள் யார்?",o:["புலால் உண்ணிகள்","பச்சைத் தாவரங்கள்","சிதைப்பவர்கள்","ஒட்டுண்ணிகள்"],a:1,e:"பச்சைத் தாவரங்கள் ஒளிச்சேர்க்கை மூலம் உணவை உருவாக்குகின்றன."},
+{group:"ecology",q:"ஓசோன் படலம் முக்கியமாக எந்த கதிர்களைத் தடுக்கிறது?",o:["அகச்சிவப்பு","புறஊதா","ரேடியோ அலை","ஒலி அலை"],a:1,e:"ஓசோன் படலம் தீங்கு விளைவிக்கும் UV கதிர்களின் பெரும்பகுதியை உறிஞ்சுகிறது."},
+{group:"ecology",q:"உயிரினங்களுக்கும் சூழலுக்கும் இடையிலான தொடர்பை ஆய்வு செய்யும் துறை?",o:["உடற்கூறியல்","சுற்றுச்சூழலியல்","மரபியல்","திசுவியல்"],a:1,e:"சுற்றுச்சூழலியல் உயிரினங்களும் சூழலும் கொண்ட தொடர்புகளை ஆய்வு செய்கிறது."},
+{group:"ecology",q:"உயிரியல் பன்முகத்தன்மை என்பதன் பொருள் என்ன?",o:["ஒரே இன உயிரினங்கள்","உயிரினங்களின் பல்வகைமை","மண் வகைகள் மட்டும்","காலநிலை மாற்றம்"],a:1,e:"உயிரியல் பன்முகத்தன்மை உயிரினங்கள், மரபணுக்கள் மற்றும் சூழலமைப்புகளின் வேறுபாடுகளைக் குறிக்கும்."}
+];
+let quiz=[],index=0,score=0,locked=false,startTime=0,timerHandle=null;
+const $=id=>document.getElementById(id);
+function shuffle(arr){return [...arr].sort(()=>Math.random()-.5)}
+function fmt(sec){return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
+function updateStats(){let s=JSON.parse(localStorage.getItem('biologyStats')||'{"attempts":0,"best":0,"last":0}');$('attempts').textContent=s.attempts;$('best').textContent=s.best+'%';$('last').textContent=s.attempts?s.last+'%':'—'}
+function startQuiz(){clearInterval(timerHandle);let g=$('unit').value,n=$('count').value;let pool=bank.filter(q=>g==='all'||q.group===g);quiz=shuffle(pool);if(n!=='all')quiz=quiz.slice(0,Math.min(Number(n),quiz.length));index=0;score=0;locked=false;startTime=Date.now();$('quizCard').classList.remove('hidden');$('resultCard').classList.add('hidden');timerHandle=setInterval(()=>{$('timer').textContent='நேரம்: '+fmt(Math.floor((Date.now()-startTime)/1000))},1000);render();$('quizCard').scrollIntoView({behavior:'smooth'})}
+function render(){locked=false;let q=quiz[index];$('meta').textContent=`வினா ${index+1} / ${quiz.length}`;$('bar').style.width=(index/quiz.length*100)+'%';$('quizArea').innerHTML=`<div class="question">${index+1}. ${q.q}</div>`+q.o.map((v,i)=>`<label class="option"><input type="radio" name="ans" value="${i}"><span>${String.fromCharCode(65+i)}. ${v}</span></label>`).join('');$('feedback').className='hidden';$('checkBtn').classList.remove('hidden');$('nextBtn').classList.add('hidden')}
+function checkAnswer(){if(locked)return;let chosen=document.querySelector('input[name="ans"]:checked');if(!chosen){alert('முதலில் ஒரு விடையைத் தேர்ந்தெடு.');return}locked=true;let q=quiz[index],ok=Number(chosen.value)===q.a;if(ok)score++;document.querySelectorAll('input[name="ans"]').forEach(x=>x.disabled=true);$('feedback').className='feedback '+(ok?'correct':'wrong');$('feedback').textContent=(ok?'சரியான விடை!':'சரியான விடை: '+String.fromCharCode(65+q.a)+'. '+q.o[q.a])+' '+q.e;$('checkBtn').classList.add('hidden');$('nextBtn').classList.remove('hidden');$('nextBtn').textContent=index===quiz.length-1?'முடிவைப் பார்':'அடுத்த வினா'}
+function nextQuestion(){index++;if(index<quiz.length){render();return}finish()}
+function finish(){clearInterval(timerHandle);let elapsed=Math.floor((Date.now()-startTime)/1000),pct=Math.round(score/quiz.length*100);$('quizCard').classList.add('hidden');$('resultCard').classList.remove('hidden');$('score').textContent=score+'/'+quiz.length;$('percent').textContent=pct+'%';$('duration').textContent=fmt(elapsed);let old=JSON.parse(localStorage.getItem('biologyStats')||'{"attempts":0,"best":0,"last":0}');localStorage.setItem('biologyStats',JSON.stringify({attempts:old.attempts+1,best:Math.max(old.best,pct),last:pct}));updateStats();$('review').innerHTML='<h3>விடை விளக்கம்</h3>'+quiz.map((q,i)=>`<div class="feedback" style="margin:8px 0"><b>${i+1}. ${q.q}</b><br>சரியான விடை: ${q.o[q.a]}<br><span class="muted">${q.e}</span></div>`).join('');$('resultCard').scrollIntoView({behavior:'smooth'})}
+updateStats();
+</script></body></html>
